@@ -54,6 +54,11 @@ function showError(message) {
   window.Utils.showError(message);
 }
 
+// Show success message
+function showSuccess(message) {
+  window.Utils.showSuccess(message);
+}
+
 // Clear errors
 function clearErrors() {
   window.Utils.clearErrors();
@@ -68,5 +73,6 @@ window.UIManager = {
   resetLoginForm,
   getLoginFormValues,
   showError,
+  showSuccess,
   clearErrors,
 };

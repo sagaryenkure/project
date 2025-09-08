@@ -26,7 +26,13 @@ async function handleLogin(e) {
 
     if (result.success) {
       console.log("Login successful:", result.user);
-      window.UIManager.showUserProfile(result.user);
+      const isLoggedIn = await window.authManager.init();
+
+      if (isLoggedIn) {
+        const user = window.authManager.getCurrentUser();
+        window.UIManager.showUserProfile(user);
+      }
+      // window.UIManager.showUserProfile(result.user);
     } else {
       console.log("Login failed:", result.error);
       window.UIManager.showError(result.error || "Login failed");

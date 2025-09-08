@@ -19,6 +19,11 @@
   z-index: 1000;
   animation: slideInDown 0.3s ease;
 }
+.toast-success {
+  background: #f0fdf4;
+  border: 1px solid #86efac;
+  color: #15803d;
+}
 
 .toast-error {
   background: #fef2f2;

@@ -40,8 +40,11 @@ async function login(email, password) {
     if (response.success) {
       console.log("Auth: Saving token and setting current user");
       await window.storageManager.saveToken(response.token);
-      currentUser = response.user;
-      return { success: true, user: response.user };
+      // user is not here , here is just token and the success
+      const user = window.authManager.getCurrentUser();
+
+      console.log("Auth: Login successful, user:", user);
+      return { success: true, user };
     } else {
       console.log("Auth: Login response not successful");
       return { success: false, error: "Login failed" };
