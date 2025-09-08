@@ -27,13 +27,14 @@ async function initializeApp() {
     window.UIManager.showLoading();
 
     // Small delay to show loading state
-    await new Promise((resolve) => setTimeout(resolve, 500));
+    await new Promise((resolve) => setTimeout(resolve, 200));
 
     // Initialize auth state
     const isLoggedIn = await window.authManager.init();
 
     if (isLoggedIn) {
       const user = window.authManager.getCurrentUser();
+
       window.UIManager.showUserProfile(user);
     } else {
       window.UIManager.showLoginForm();

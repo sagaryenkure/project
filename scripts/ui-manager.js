@@ -11,9 +11,9 @@ function showUserProfile(user) {
   const useremail = document.getElementById("email");
   const plan = document.getElementById("plan");
 
-  if (username) username.textContent = user.username;
-  if (useremail) useremail.textContent = user.email;
-  if (plan) plan.textContent = user.plan;
+  if (username) username.textContent = user?.username;
+  if (useremail) useremail.textContent = user?.email;
+  if (plan) plan.textContent = user?.plan;
 }
 
 // Show login form
@@ -40,12 +40,12 @@ function resetLoginForm() {
 
 // Get form values
 function getLoginFormValues() {
-  const emailInput = document.getElementById("email");
-  const passwordInput = document.getElementById("password");
+  const emailInput = document.getElementById("emailInput");
+  const passwordInput = document.getElementById("passwordInput");
 
   return {
-    email: emailInput ? emailInput.value.trim() : "",
-    password: passwordInput ? passwordInput.value : "",
+    email: emailInput ? emailInput?.value : "",
+    password: passwordInput ? passwordInput?.value : "",
   };
 }
 

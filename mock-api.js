@@ -9,13 +9,9 @@ async function login(email, password) {
       body: JSON.stringify({ email, password }),
     });
 
-    if (!response.ok) {
-      const errorData = await response.json();
-      console.log("API Login Failed:", errorData.message);
-      throw new Error(errorData.message || "Login failed");
-    }
-
     const data = await response.json();
+    if (!response.ok) throw new Error(data.message);
+
     return {
       success: true,
       token: data.token,

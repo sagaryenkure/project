@@ -6,27 +6,26 @@ let currentUser = null;
 async function initAuth() {
   try {
     const token = await window.storageManager.getToken();
-    console.log('Token from storage:', token ? 'Found' : 'Not found');
-    
+    console.log("Token from storage:", token ? "Found" : "Not found");
+
     if (token) {
-      const userData = window.storageManager.parseToken(token);
-      console.log('Parsed token data:', userData);
-      
-      if (userData && userData.exp > Math.floor(Date.now() / 1000)) {
-        currentUser = userData;
-        console.log('Token valid, user logged in:', currentUser);
+      const TokenPayload = window.storageManager.parseToken(token);
+
+      if (TokenPayload && TokenPayload.exp > Math.floor(Date.now() / 1000)) {
+        currentUser = TokenPayload.user;
+        console.log("Token valid, user logged in:", currentUser);
         return true;
       } else {
         // Token expired, remove it
-        console.log('Token expired, removing...');
+        console.log("Token expired, removing...");
         await window.storageManager.removeToken();
         return false;
       }
     }
-    console.log('No token found, user not logged in');
+    console.log("No token found, user not logged in");
     return false;
   } catch (error) {
-    console.error('Auth initialization error:', error);
+    console.error("Auth initialization error:", error);
     return false;
   }
 }
@@ -34,20 +33,21 @@ async function initAuth() {
 // Login with email and password
 async function login(email, password) {
   try {
-    console.log('Auth: Attempting login for', email);
+    console.log("Auth: Attempting login for", email);
     const response = await window.mockAPI.login(email, password);
-    
+    console.log("Auth: Login response received", response);
+
     if (response.success) {
-      console.log('Auth: Saving token and setting current user');
+      console.log("Auth: Saving token and setting current user");
       await window.storageManager.saveToken(response.token);
       currentUser = response.user;
       return { success: true, user: response.user };
     } else {
-      console.log('Auth: Login response not successful');
-      return { success: false, error: 'Login failed' };
+      console.log("Auth: Login response not successful");
+      return { success: false, error: "Login failed" };
     }
   } catch (error) {
-    console.error('Auth: Login error:', error);
+    console.error("Auth: Login error:", error);
     return { success: false, error: error.message };
   }
 }
@@ -56,7 +56,7 @@ async function login(email, password) {
 async function oauthLogin(provider) {
   try {
     const response = await window.mockAPI.oauthLogin(provider);
-    
+
     if (response.success) {
       await window.storageManager.saveToken(response.token);
       currentUser = response.user;
@@ -75,7 +75,7 @@ async function logout() {
     currentUser = null;
     return { success: true };
   } catch (error) {
-    console.error('Logout error:', error);
+    console.error("Logout error:", error);
     // Even if API fails, clear local data
     await window.storageManager.removeToken();
     currentUser = null;
@@ -100,5 +100,5 @@ window.authManager = {
   oauthLogin,
   logout,
   getCurrentUser,
-  isLoggedIn
+  isLoggedIn,
 };
