@@ -6,14 +6,18 @@ function isValidEmail(email) {
   return emailRegex.test(email);
 }
 
-// Set button loading state
 function setLoadingState(button, isLoading) {
+  const spinner = button.querySelector(".btn-spinner");
+  const btnText = button.querySelector(".btn-text");
+
   if (isLoading) {
     button.classList.add("loading");
     button.disabled = true;
+    if (spinner) spinner.classList.remove("hidden");
   } else {
     button.classList.remove("loading");
     button.disabled = false;
+    if (spinner) spinner.classList.add("hidden");
   }
 }
 
